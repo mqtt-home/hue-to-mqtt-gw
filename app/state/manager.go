@@ -108,6 +108,11 @@ func (m *Manager) addTypedResource(resource hue.Resource) {
 	if hue.IsLight(resource) || hue.IsGroupedLight(resource) {
 		m.resourcesByTopic[fullTopic+"/set"] = resource
 	}
+	// Scene names are not unique (every room can have a "Silvester"), so only
+	// scenes with a configured name can be recalled.
+	if _, named := m.customNames[resource.ID]; named && hue.IsScene(resource) {
+		m.resourcesByTopic[fullTopic+"/set"] = resource
+	}
 	m.resourcesByTopic[fullTopic+"/get"] = resource
 	m.resourcesByTopic[fullTopic+"/state"] = resource
 

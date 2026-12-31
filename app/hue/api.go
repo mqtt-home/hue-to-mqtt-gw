@@ -186,6 +186,26 @@ func PutGroupedLightResource(resource Resource) error {
 	return doPut(endpoint, msg)
 }
 
+type sceneRecall struct {
+	Recall struct {
+		Action string `json:"action"`
+	} `json:"recall"`
+}
+
+// RecallScene activates a scene stored on the bridge, which also restores what
+// a light message cannot carry (gradients, brightness together with a color).
+func RecallScene(resource Resource) error {
+	putMu.Lock()
+	defer putMu.Unlock()
+
+	var msg sceneRecall
+	msg.Recall.Action = "active"
+
+	endpoint := fmt.Sprintf("resource/%s/%s", resource.Type, resource.ID)
+	logger.Debug("RecallScene", "endpoint", endpoint)
+	return doPut(endpoint, msg)
+}
+
 func PutLight(resource Resource, msg PutMessage) error {
 	putMu.Lock()
 	defer putMu.Unlock()

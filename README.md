@@ -80,6 +80,12 @@ to the topic `hue/light/room/some-light/set` to turn the light on with the given
 }
 ```
 
+### Scene
+
+Post a message `{"action": "recall"}` to `hue/scene/some-scene/set` to activate a
+scene stored on the bridge. Scene names are not unique, so this only works for
+scenes with an entry in the `names` configuration (scene UUID to name).
+
 ### Get sate
 
 Post a message `{"state": ""}` to `hue/light/room/some-light/get` to get the current light state.

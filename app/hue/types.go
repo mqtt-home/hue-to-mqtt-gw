@@ -243,6 +243,10 @@ func IsGroupedLight(r Resource) bool {
 	return r.Type == "grouped_light"
 }
 
+func IsScene(r Resource) bool {
+	return r.Type == "scene"
+}
+
 func IsZigbeeConnectivity(r Resource) bool {
 	return r.Type == "zigbee_connectivity"
 }

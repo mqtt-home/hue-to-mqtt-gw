@@ -14,8 +14,21 @@ func PutMessage(resource *hue.Resource, payload []byte) error {
 		return putLightMessage(resource, payload)
 	} else if hue.IsGroupedLight(*resource) {
 		return putGroupedLightMessage(resource, payload)
+	} else if hue.IsScene(*resource) {
+		return putSceneMessage(resource, payload)
 	}
 	return nil
+}
+
+func putSceneMessage(resource *hue.Resource, payload []byte) error {
+	var msg messages.SceneMessage
+	if err := json.Unmarshal(payload, &msg); err != nil {
+		return fmt.Errorf("invalid scene message: %w", err)
+	}
+	if msg.Action != "recall" {
+		return fmt.Errorf("unsupported scene action %q", msg.Action)
+	}
+	return hue.RecallScene(*resource)
 }
 
 func putLightMessage(resource *hue.Resource, payload []byte) error {
