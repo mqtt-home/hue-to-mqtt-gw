@@ -17,6 +17,10 @@ func TestClean(t *testing.T) {
 		{"mixed", "Living Room/Über Lamp", "living-room/ueber-lamp"},
 		{"multiple spaces", "a  b", "a--b"},
 		{"empty", "", ""},
+		{"multi-level wildcard", "entertainment_configuration/iLightShow#iOS", "entertainment_configuration/ilightshow-ios"},
+		{"single-level wildcard", "light/Lamp+1", "light/lamp-1"},
+		{"control characters", "a\x00b\nc", "a-b-c"},
+		{"invalid utf-8", "a\xffb", "a\uFFFDb"},
 	}
 
 	for _, tt := range tests {
